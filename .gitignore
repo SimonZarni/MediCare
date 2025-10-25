@@ -1,0 +1,51 @@
+﻿Standard .NET Core .gitignore file
+
+Build Artifacts
+
+[Bb]in/
+[Oo]bj/
+
+IDE and User-Specific Files
+
+*.user
+*.suo
+*.sln.docstates
+*.vs/
+.vs/
+project.lock.json
+project.fragment.lock.json
+*.csproj.user
+*.props.user
+*.pubxml.user
+
+NuGet Packages
+
+*.nupkg
+*.nuget.props
+*.nuget.targets
+
+Temporary Files
+
+*.log
+*.tmp
+*.temp
+
+OS generated files
+
+.DS_Store
+Thumbs.db
+
+Secrets (Important!)
+
+appsettings.Development.json
+secrets.json
+usersecrets.xml
+*.secrets.json
+
+Other Tooling
+
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock

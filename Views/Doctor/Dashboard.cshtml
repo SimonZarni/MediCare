@@ -1,0 +1,128 @@
+﻿@model IEnumerable<MediCare.Models.Appointment>
+
+@{
+    ViewData["Title"] = "My Dashboard";
+    // --- Logic to separate appointments ---
+    var upcomingAppointments = Model.Where(a => a.AppointmentDateTime >= DateTime.Now).OrderBy(a => a.AppointmentDateTime);
+    var pastAppointments = Model.Where(a => a.AppointmentDateTime < DateTime.Now);
+}
+
+<h1>Upcoming Appointments</h1>
+<hr />
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Patient Name</th>
+            <th>Date & Time</th>
+            <th>Status</th>
+            <th>Payment Status</th>
+            <th class="text-center">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!upcomingAppointments.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-center">You have no upcoming appointments.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in upcomingAppointments)
+            {
+                <tr>
+                    <td>@item.Patient.FirstName @item.Patient.LastName</td>
+                    <td>@item.AppointmentDateTime.ToString("g")</td>
+                    <td>
+                        @{
+                            var statusClass = "bg-primary";
+                            if (item.Status == "Confirmed") { statusClass = "bg-success"; }
+                            if (item.Status == "Canceled") { statusClass = "bg-danger"; }
+                        }
+                        <span class="badge @statusClass">@item.Status</span>
+                    </td>
+                    <td>
+                        @if (item.Payments.Any(p => p.Status == "Paid"))
+                        {
+                            <span class="badge bg-success">Paid</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        @if (item.Status == "Scheduled")
+                        {
+                            <a asp-action="UpdateAppointmentStatus" asp-route-id="@item.AppointmentID" asp-route-status="Confirmed" class="btn btn-sm btn-success">Confirm</a>
+                            <a asp-action="UpdateAppointmentStatus" asp-route-id="@item.AppointmentID" asp-route-status="Canceled" class="btn btn-sm btn-danger">Cancel</a>
+                        }
+                        @if (item.Status == "Confirmed")
+                        {
+                            <a asp-action="ViewConsultation" asp-route-id="@item.AppointmentID" class="btn btn-sm btn-info">Add Consultation Notes</a>
+                        }
+                        @if (item.Status == "Scheduled" || item.Status == "Confirmed")
+                        {
+                            <a asp-action="Reschedule" asp-route-id="@item.AppointmentID" class="btn btn-sm btn-warning ms-1">Reschedule</a>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<h1 class="mt-5">Past Appointments 🕰️</h1>
+<hr />
+<table class="table">
+    <thead>
+        <tr>
+            <th>Patient Name</th>
+            <th>Date & Time</th>
+            <th>Status</th>
+            <th>Payment Status</th>
+            <th class="text-center">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!pastAppointments.Any())
+        {
+            <tr>
+                <td colspan="5" class="text-center">You have no past appointment history.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in pastAppointments)
+            {
+                <tr>
+                    <td>@item.Patient.FirstName @item.Patient.LastName</td>
+                    <td>@item.AppointmentDateTime.ToString("g")</td>
+                    <td>
+                        @{
+                            var pastStatusClass = "bg-secondary";
+                            if (item.Status == "Canceled") { pastStatusClass = "bg-danger"; }
+                        }
+                        <span class="badge @pastStatusClass">@item.Status</span>
+                    </td>
+                    <td>
+                        @if (item.Payments.Any(p => p.Status == "Paid"))
+                        {
+                            <span class="badge bg-success">Paid</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        @if (item.Status == "Completed")
+                        {
+                            <a asp-action="ViewPastAppointmentDetails" asp-route-id="@item.AppointmentID" class="btn btn-sm btn-outline-info">View Record</a>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

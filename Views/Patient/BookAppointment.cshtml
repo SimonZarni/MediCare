@@ -1,0 +1,60 @@
+﻿@model MediCare.ViewModels.BookAppointmentViewModel
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<h1>Book an Appointment</h1>
+<p>You are booking an appointment with:</p>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h4 class="card-title">@Model.DoctorName</h4>
+        <h6 class="card-subtitle mb-2 text-muted">@Model.Specialty</h6>
+        <p class="card-text"><strong>Fee:</strong> @Model.ConsultationFee.ToString("C")</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="BookAppointment">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="DoctorID" />
+
+            <div class="form-group mb-3">
+                <label asp-for="SelectedSlot" class="control-label"></label>
+                @if (Model.AvailableSlots.Any())
+                {
+                    <select asp-for="SelectedSlot" class="form-control" asp-items="@Model.AvailableSlots">
+                        <option value="">-- Please select an available time --</option>
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">This doctor has no available appointments in the next 14 days.</div>
+                }
+                <span asp-validation-for="SelectedSlot" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PatientNotes" class="control-label"></label>
+                <textarea asp-for="PatientNotes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="PatientNotes" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                @if (Model.AvailableSlots.Any())
+                {
+                    <input type="submit" value="Confirm Booking" class="btn btn-primary" />
+                }
+                <a asp-controller="Home" asp-action="FindDoctor" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

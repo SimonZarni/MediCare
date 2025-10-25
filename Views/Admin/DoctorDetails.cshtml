@@ -1,0 +1,41 @@
+﻿@model MediCare.ViewModels.DoctorDetailsViewModel
+
+@{
+    ViewData["Title"] = "Doctor Details";
+}
+
+<h1>Doctor Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.FullName)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.FullName)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Specialty)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Specialty)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.ConsultationFee)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.ConsultationFee)
+        </dd>
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Email)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="EditDoctor" asp-route-id="@Model.DoctorID" class="btn btn-primary">Edit</a>
+    <a asp-action="Doctors" class="btn btn-secondary">Back to List</a>
+</div>

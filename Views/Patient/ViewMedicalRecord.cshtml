@@ -1,0 +1,47 @@
+﻿@model MediCare.ViewModels.MedicalRecordViewModel
+
+@{
+    ViewData["Title"] = "Medical Record";
+}
+
+<h1>Medical Record Details</h1>
+<hr />
+
+<div class="card">
+    <div class="card-header">
+        Consultation from @Model.AppointmentDate.ToShortDateString()
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DoctorName)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.DoctorName)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AppointmentDate)</dt>
+            <dd class="col-sm-9">@Model.AppointmentDate.ToString("f")</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PaymentStatus)</dt>
+            <dd class="col-sm-9">
+                @if (Model.PaymentStatus == "Paid")
+                {
+                    <span class="badge bg-success">@Model.PaymentStatus</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">@Model.PaymentStatus</span>
+                }
+            </dd>
+        </dl>
+
+        <hr />
+
+        <h5>@Html.DisplayNameFor(model => model.Diagnosis)</h5>
+        <p>@Html.DisplayFor(model => model.Diagnosis)</p>
+
+        <h5 class="mt-4">@Html.DisplayNameFor(model => model.Prescription)</h5>
+        <p>@Html.DisplayFor(model => model.Prescription)</p>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="MyAppointments" class="btn btn-secondary">Back to My Appointments</a>
+</div>

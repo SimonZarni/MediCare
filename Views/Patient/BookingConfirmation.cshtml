@@ -1,0 +1,36 @@
+﻿@model MediCare.Models.Appointment
+
+@{
+    ViewData["Title"] = "Appointment Confirmed";
+}
+
+<div class="text-center">
+    <h1 class="display-4 text-success">Booking Confirmed! ✅</h1>
+    <p class="lead">Your appointment has been successfully scheduled. A confirmation has been sent to your email.</p>
+    <hr />
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Appointment Details</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-5">Doctor:</dt>
+                    <dd class="col-sm-7">Dr. @Model.Doctor.FirstName @Model.Doctor.LastName</dd>
+
+                    <dt class="col-sm-5">Specialty:</dt>
+                    <dd class="col-sm-7">@Model.Doctor.Specialty.SpecialtyName</dd>
+
+                    <dt class="col-sm-5">Date & Time:</dt>
+                    <dd class="col-sm-7">@Model.AppointmentDateTime.ToString("dddd, MMMM dd, yyyy 'at' hh:mm tt")</dd>
+                </dl>
+            </div>
+        </div>
+        <div class="mt-4 text-center">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to Home</a>
+        </div>
+    </div>
+</div>

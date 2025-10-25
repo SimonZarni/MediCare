@@ -1,0 +1,112 @@
+﻿@model IEnumerable<MediCare.ViewModels.PatientAppointmentViewModel>
+
+@{
+    ViewData["Title"] = "My Appointments";
+    var upcomingAppointments = Model.Where(a => a.AppointmentDateTime >= DateTime.Now).OrderBy(a => a.AppointmentDateTime);
+    var pastAppointments = Model.Where(a => a.AppointmentDateTime < DateTime.Now);
+}
+
+<h1>My Appointments</h1>
+<hr />
+
+<h4>Upcoming Appointments</h4>
+@if (!upcomingAppointments.Any())
+{
+    <p>You have no upcoming appointments. <a asp-controller="Home" asp-action="FindDoctor">Book a new appointment now!</a></p>
+}
+else
+{
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.DoctorFullName)</th>
+                <th>@Html.DisplayNameFor(model => model.Specialty)</th>
+                <th>@Html.DisplayNameFor(model => model.AppointmentDateTime)</th>
+                <th>@Html.DisplayNameFor(model => model.Status)</th>
+                <th>@Html.DisplayNameFor(model => model.PaymentStatus)</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in upcomingAppointments)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.DoctorFullName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Specialty)</td>
+                    <td>@item.AppointmentDateTime.ToString("g")</td>
+                    <td><span class="badge bg-success">@Html.DisplayFor(modelItem => item.Status)</span></td>
+                    <td>
+                        @if (item.PaymentStatus == "Paid")
+                        {
+                            <span class="badge bg-success">@item.PaymentStatus</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">@item.PaymentStatus</span>
+                        }
+                    </td>
+                    <td></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<hr class="mt-5" />
+
+<h4 class="mt-4">Past Appointments</h4>
+@if (!pastAppointments.Any())
+{
+    <p>You have no past appointment history.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.DoctorFullName)</th>
+                <th>@Html.DisplayNameFor(model => model.Specialty)</th>
+                <th>@Html.DisplayNameFor(model => model.AppointmentDateTime)</th>
+                <th>@Html.DisplayNameFor(model => model.Status)</th>
+                <th>@Html.DisplayNameFor(model => model.PaymentStatus)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in pastAppointments)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.DoctorFullName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Specialty)</td>
+                    <td>@item.AppointmentDateTime.ToString("g")</td>
+                    <td><span class="badge bg-secondary">@Html.DisplayFor(modelItem => item.Status)</span></td>
+                    <td>
+                        @if (item.PaymentStatus == "Paid")
+                        {
+                            <span class="badge bg-success">@item.PaymentStatus</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">@item.PaymentStatus</span>
+                        }
+                    </td>
+                    <td>
+                        @* @if (item.Status == "Completed")
+                        {
+                            <a asp-action="ViewMedicalRecord" asp-route-id="@item.AppointmentID" class="btn btn-sm btn-info">View Record</a>
+                        } *@
+                        @if (item.Status == "Completed")
+                        {
+                            <a asp-action="ViewMedicalRecord" asp-route-id="@item.AppointmentID" class="btn btn-sm btn-info">View Record</a>
+
+                            @if (!item.HasFeedback)
+                            {
+                                <a asp-action="LeaveFeedback" asp-route-id="@item.AppointmentID" class="btn btn-sm btn-outline-primary ms-1">Leave Feedback</a>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

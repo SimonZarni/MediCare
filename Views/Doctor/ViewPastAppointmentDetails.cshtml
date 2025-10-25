@@ -1,0 +1,47 @@
+﻿@model MediCare.ViewModels.PastAppointmentDetailsViewModel
+
+@{
+    ViewData["Title"] = "Past Appointment Details";
+}
+
+<h1>Past Appointment Record 📋</h1>
+<hr />
+
+<div class="card">
+    <div class="card-header">
+        <h4>Consultation Details</h4>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PatientFullName)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.PatientFullName)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AppointmentDateTime)</dt>
+            <dd class="col-sm-9">@Model.AppointmentDateTime.ToString("f")</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PaymentStatus)</dt>
+            <dd class="col-sm-9">
+                @if (Model.PaymentStatus == "Paid")
+                {
+                    <span class="badge bg-success">@Model.PaymentStatus</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">@Model.PaymentStatus</span>
+                }
+            </dd>
+        </dl>
+
+        <hr />
+
+        <h5>@Html.DisplayNameFor(model => model.Diagnosis)</h5>
+        <p class="bg-light p-3 rounded">@Html.DisplayFor(model => model.Diagnosis)</p>
+
+        <h5 class="mt-4">@Html.DisplayNameFor(model => model.Prescription)</h5>
+        <p class="bg-light p-3 rounded">@Html.DisplayFor(model => model.Prescription)</p>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Dashboard" class="btn btn-secondary">Back to Dashboard</a>
+</div>

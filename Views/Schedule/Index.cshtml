@@ -1,0 +1,61 @@
+﻿@model IEnumerable<MediCare.Models.Schedule>
+
+@{
+    ViewData["Title"] = "My Weekly Schedule";
+}
+
+<h1>My Weekly Schedule</h1>
+<p>Define your standard working hours for each day of the week.</p>
+<p>
+    <a asp-action="Add" class="btn btn-primary">Add New Availability Slot</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Day of Week</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @* Convert the DayOfWeek integer to its name *@
+                    @switch (item.DayOfWeek)
+                    {
+                        case 1:
+                            @:Sunday
+                            break;
+                        case 2:
+                            @:Monday
+                            break;
+                        case 3:
+                            @:Tuesday
+                            break;
+                        case 4:
+                            @:Wednesday
+                            break;
+                        case 5:
+                            @:Thursday
+                            break;
+                        case 6:
+                            @:Friday
+                            break;
+                        case 7:
+                            @:Saturday
+                            break;
+                    }
+                </td>
+                <td>@item.StartTime.ToString(@"hh\:mm")</td>
+                <td>@item.EndTime.ToString(@"hh\:mm")</td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.ScheduleID">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

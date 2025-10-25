@@ -1,0 +1,68 @@
+﻿@model IEnumerable<MediCare.ViewModels.FindDoctorViewModel>
+
+@{
+    ViewData["Title"] = "Find a Doctor";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Find a Doctor</h1>
+    <p>Search for a specialist or browse our list of expert medical professionals.</p>
+</div>
+
+<form asp-action="FindDoctor" method="get" class="mb-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label for="searchString" class="form-label">Search by Name</label>
+            <input type="text" name="searchString" class="form-control" value="@ViewData["CurrentFilter"]" placeholder="Enter doctor's name...">
+        </div>
+        <div class="col-md-3">
+            <label for="specialtyFilter" class="form-label">Filter by Specialty</label>
+            <select name="specialtyFilter" class="form-select" asp-items="@ViewData["Specialties"] as SelectList">
+                <option value="">All Specialties</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="locationFilter" class="form-label">Filter by Location</label>
+            <select name="locationFilter" class="form-select" asp-items="@ViewData["Locations"] as SelectList">
+                <option value="">All Locations</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <div class="d-grid gap-2 w-100">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <a asp-action="FindDoctor" class="btn btn-secondary">Clear</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+<hr />
+
+<div class="row">
+    @if (!Model.Any())
+    {
+        <div class="col text-center">
+            <p>No doctors found matching your criteria.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var doctor in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@doctor.FullName</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@doctor.Specialty</h6>
+                        <p class="card-text">
+                            <strong>Consultation Fee:</strong> @doctor.ConsultationFee.ToString("C")
+                        </p>
+                        <div class="mt-auto">
+                            <a asp-controller="Patient" asp-action="BookAppointment" asp-route-id="@doctor.DoctorID" class="btn btn-primary w-100">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

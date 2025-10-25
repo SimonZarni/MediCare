@@ -1,0 +1,39 @@
+﻿@model MediCare.ViewModels.PaymentViewModel
+
+@{
+    ViewData["Title"] = "Confirm & Pay";
+}
+
+<h1>Confirm & Pay</h1>
+<p>Please review your appointment details and confirm payment to finalize your booking.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Appointment Summary</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-5">Doctor:</dt>
+                    <dd class="col-sm-7">@Model.DoctorName</dd>
+
+                    <dt class="col-sm-5">Date & Time:</dt>
+                    <dd class="col-sm-7">@Model.AppointmentDateTime.ToString("f")</dd>
+
+                    <dt class="col-sm-5">Total Amount:</dt>
+                    <dd class="col-sm-7"><strong>@Model.ConsultationFee.ToString("C")</strong></dd>
+                </dl>
+            </div>
+        </div>
+
+        <!-- Payment Form -->
+        <form asp-action="MakePayment" class="mt-4">
+            <input type="hidden" asp-for="AppointmentID" />
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success btn-lg">Pay Now & Confirm Booking</button>
+            </div>
+        </form>
+
+    </div>
+</div>

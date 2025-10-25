@@ -1,0 +1,119 @@
+﻿@* Add this style block at the very top of the file *@
+<style>
+    .hero-section {
+        background-color: #eef7ff; /* A light, calming blue */
+        padding: 6rem 0;
+        text-align: center;
+    }
+
+    .hero-section h1 {
+        font-weight: 700;
+        color: #0d47a1; /* A deep, professional blue */
+    }
+
+    .hero-section .lead {
+        font-size: 1.25rem;
+        color: #555;
+    }
+
+    .feature-card {
+        border: none;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+        color: #0d6efd; /* Bootstrap primary blue */
+    }
+</style>
+
+@{
+    ViewData["Title"] = "Welcome to MediCare";
+}
+
+<div class="hero-section">
+    <div class="container">
+        <h1 class="display-4">Effortless Healthcare Starts Here</h1>
+        <p class="lead col-md-8 mx-auto">
+            Welcome to MediCare, your trusted partner in health. Easily find expert doctors and book your appointments online in just a few clicks.
+        </p>
+        <a asp-controller="Home" asp-action="FindDoctor" class="btn btn-primary btn-lg mt-3">Find a Doctor Now</a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <section class="services-section text-center">
+        <h2 class="mb-4">Our Core Services</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100 p-3">
+                    <div class="card-body">
+                        <div class="feature-icon mb-3"><i class="fas fa-stethoscope"></i></div>
+                        <h5 class="card-title">General Medicine</h5>
+                        <p class="card-text">Comprehensive primary care for all your health needs, from routine check-ups to chronic disease management.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100 p-3">
+                    <div class="card-body">
+                        <div class="feature-icon mb-3"><i class="fas fa-baby"></i></div>
+                        <h5 class="card-title">Pediatrics</h5>
+                        <p class="card-text">Specialized and compassionate care for infants, children, and adolescents to ensure a healthy start in life.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100 p-3">
+                    <div class="card-body">
+                        <div class="feature-icon mb-3"><i class="fas fa-heartbeat"></i></div>
+                        <h5 class="card-title">Cardiology</h5>
+                        <p class="card-text">Advanced diagnosis and treatment for heart-related conditions with state-of-the-art technology.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="my-5" />
+
+    <section class="why-choose-us-section text-center">
+        <h2 class="mb-4">Why Choose MediCare?</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100 p-3">
+                    <div class="card-body">
+                        <div class="feature-icon mb-3"><i class="fas fa-user-md"></i></div>
+                        <h5 class="card-title">Expert Medical Staff</h5>
+                        <p class="card-text">Our team consists of highly qualified and experienced professionals dedicated to your well-being.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100 p-3">
+                    <div class="card-body">
+                        <div class="feature-icon mb-3"><i class="fas fa-calendar-check"></i></div>
+                        <h5 class="card-title">Easy Online Booking</h5>
+                        <p class="card-text">Our smart scheduling system allows you to book appointments 24/7 from the comfort of your home.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100 p-3">
+                    <div class="card-body">
+                        <div class="feature-icon mb-3"><i class="fas fa-headset"></i></div>
+                        <h5 class="card-title">Patient-Centered Care</h5>
+                        <p class="card-text">We prioritize your needs and comfort, ensuring a seamless and supportive healthcare experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
